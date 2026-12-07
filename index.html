@@ -1,111 +1,354 @@
+
 <!DOCTYPE html>
 <html lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pixel Mind - AI Chat</title>
+<title>My Shop App</title>
+
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { 
-    font-family: system-ui, -apple-system, sans-serif; 
-    background: #0b1120; 
-    color: #e2e8f0; 
-    height: 100vh; 
-    display: flex; 
-    flex-direction: column; 
-  }
-  header { 
-    padding: 12px 16px; 
-    background: #1e1b4b; 
-    display: flex; 
-    align-items: center; 
-    justify-content: center;
-    gap: 10px;
-    border-bottom: 1px solid #312e81;
-  }
-  header span { font-size: 20px; font-weight: bold; color: #c4b5fd; }
-  
-  #chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-  .msg { max-width: 85%; padding: 12px 16px; border-radius: 16px; line-height: 1.5; white-space: pre-wrap; font-size: 15px; }
-  .user { align-self: flex-end; background: #6d28d9; color: white; border-bottom-right-radius: 4px; }
-  .bot { align-self: flex-start; background: #1e293b; border-bottom-left-radius: 4px; border: 1px solid #334155; }
-  
-  form { display: flex; gap: 10px; padding: 16px; background: #0f172a; border-top: 1px solid #1e293b; }
-  input { flex: 1; padding: 14px; border-radius: 24px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 16px; outline: none; }
-  input:focus { border-color: #8b5cf6; }
-  button { padding: 0 20px; border-radius: 24px; border: none; background: #8b5cf6; color: #fff; font-weight: bold; font-size: 16px; }
-  button:disabled { opacity: 0.5; }
-</style>
-</head>
-<body>
-<header>
-  <span>Pixel Mind</span>
-</header>
-<div id="chat">
-  <div class="msg bot">Assalam o Alaikum! Main Pixel Mind hoon. Aap kaise hain?</div>
-</div>
-<form id="form">
-  <input id="input" placeholder="Apna sawal likhein..." autocomplete="off" required>
-  <button id="send" type="submit">➤</button>
-</form>
-<script>
-// یہاں آپ کی API Key شامل کر دی گئی ہے
-const API_KEY = "AQ.Ab8RN6JS0XsY6yZt6zNBojP81r-ipE6sgOcT0bEGy7NzrNtx_Q";
-const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+background:linear-gradient(135deg,#111,#292929);
+min-height:100vh;display:flex;justify-content:center;
+align-items:center;padding:15px;color:white
+}
+.hidden{display:none!important}
 
-const chat = document.getElementById('chat');
-const form = document.getElementById('form');
-const input = document.getElementById('input');
-const send = document.getElementById('send');
-let history = [];
+/* LOGIN SIGNUP */
+.login-box{
+width:100%;max-width:850px;min-height:550px;
+background:#1a0505;border-radius:20px;overflow:hidden;
+display:flex;border:2px solid #ff4b1f;
+box-shadow:0 0 30px #ff4b1f55
+}
+.left{
+width:50%;background:linear-gradient(135deg,#1a0505,#ff4b1f);
+padding:40px;display:flex;flex-direction:column;
+justify-content:center;align-items:flex-start
+}
+.left h1{font-size:36px;margin-bottom:15px}
+.left p{font-size:14px;line-height:22px}
+.left button{
+margin-top:20px;width:160px;padding:12px;
+border:2px solid white;background:transparent;
+color:white;border-radius:30px;font-weight:bold;cursor:pointer
+}
+.right{
+width:50%;padding:40px;display:flex;
+flex-direction:column;justify-content:center
+}
+.right h2{text-align:right;font-size:28px;margin-bottom:20px}
+.right input{
+width:100%;padding:13px 5px;background:transparent;
+border:none;border-bottom:2px solid white;
+color:white;outline:none;margin:12px 0;font-size:16px
+}
+.right input::placeholder{color:#ddd}
+.right button{
+width:100%;padding:13px;margin-top:20px;
+background:linear-gradient(#ff4b1f,#ff6a00);
+border:none;color:white;border-radius:30px;
+font-size:16px;font-weight:bold;cursor:pointer
+}
+.right p{text-align:center;font-size:13px;margin-top:20px}
+.right p span{color:#ff6a00;font-weight:bold;cursor:pointer}
 
-function addMsg(text, who) {
-  const div = document.createElement('div');
-  div.className = 'msg ' + who;
-  div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
-  return div;
+/* AGE CALCULATOR */
+.age-card{
+background:white;color:#111;width:100%;max-width:390px;
+border-radius:28px;padding:24px;
+box-shadow:0 20px 50px #0008;position:relative;overflow:hidden
+}
+.age-card:before{
+content:"";position:absolute;top:0;left:0;right:0;height:6px;
+background:linear-gradient(90deg,#ff6a00,#ee0979,#667eea)
+}
+.top{text-align:center;margin-bottom:8px}
+.icon{
+width:60px;height:60px;background:#fff1e6;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-size:30px;margin:8px auto 10px
+}
+.top h2{font-size:25px}
+.top p{font-size:13px;color:#888;margin-top:5px}
+.section{
+background:#f7f8fc;border-radius:18px;padding:14px;
+margin-top:14px;border:1px solid #eef0f7
+}
+.section-title{font-size:14px;font-weight:bold;margin-bottom:10px}
+.section-title span{color:#ff6a00}
+.row{display:flex;gap:8px}
+.field{flex:1;min-width:0}
+.field.big{flex:1.3}
+.field input{
+width:100%;padding:13px 2px;text-align:center;
+border:2px solid #e8eaf1;border-radius:13px;
+font-size:18px;font-weight:bold;outline:none;
+background:white;color:#111
+}
+.field input:focus{border-color:#667eea}
+.field label{
+display:block;font-size:11px;color:#888;
+margin-top:5px;text-align:center
+}
+.btn{
+width:100%;background:linear-gradient(135deg,#ff6a00,#ee0979);
+color:white;border:none;padding:15px;border-radius:15px;
+font-size:18px;font-weight:bold;margin-top:18px;cursor:pointer
+}
+.result{
+display:none;margin-top:16px;
+background:linear-gradient(135deg,#667eea,#764ba2);
+border-radius:18px;padding:16px;color:white;text-align:center
+}
+.boxes{display:flex;gap:8px;margin-bottom:12px}
+.boxes div{
+background:white;color:#111;flex:1;
+border-radius:14px;padding:12px 3px
+}
+.boxes b{font-size:24px;color:#667eea;display:block}
+.boxes span{font-size:11px;color:#777}
+.detail{
+font-size:13px;line-height:22px;
+background:#ffffff25;padding:10px;border-radius:12px
+}
+.footer{text-align:center;font-size:11px;color:#aaa;margin-top:14px}
+.logout{
+width:100%;padding:11px;margin-top:12px;
+border:0;border-radius:12px;background:#222;color:white;
+font-weight:bold;cursor:pointer
 }
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const text = input.value.trim();
-  if (!text) return;
-  
-  addMsg(text, 'user');
-  input.value = '';
-  send.disabled = true;
-  const botDiv = addMsg('Soch raha hoon...', 'bot');
-  history.push({ role: "user", parts: [{ text }] });
-  
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 
-          'Content-Type': 'application/json',
-          'x-goog-api-key': API_KEY 
-      },
-      body: JSON.stringify({ contents: history })
-    });
-    
-    const data = await res.json();
-    
-    // اگر گوگل کی طرف سے کوئی ایرر آئے تو یہاں نظر آئے گا
-    if (data.error) {
-        botDiv.textContent = "Google Error: " + data.error.message;
-    } else {
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Maazrat, jawab nahi mila.';
-        botDiv.textContent = reply;
-        history.push({ role: "model", parts: [{ text: reply }] });
-    }
-  } catch (err) {
-    botDiv.textContent = 'Network Error: ' + err.message;
-  }
-  
-  send.disabled = false;
-  input.focus();
-});
+@media(max-width:650px){
+.login-box{flex-direction:column}
+.left,.right{width:100%;padding:25px}
+.left{text-align:center;align-items:center}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN / SIGNUP -->
+<div class="login-box" id="loginPage">
+
+<div class="left">
+<h1 id="welcomeTitle">WELCOME!</h1>
+<p id="welcomeText">We're delighted to have you here. Create your account to continue.</p>
+<button onclick="showLogin()" id="leftBtn">Sign In</button>
+</div>
+
+<div class="right">
+
+<div id="registerForm">
+<h2>Register</h2>
+<input type="text" id="regUser" placeholder="👤 Username">
+<input type="email" id="regEmail" placeholder="✉️ Email">
+<input type="password" id="regPass" placeholder="🔒 Password">
+<button onclick="register()">Register</button>
+<p>Already have an account? <span onclick="showLogin()">Sign In</span></p>
+</div>
+
+<div id="loginForm" class="hidden">
+<h2>Login</h2>
+<input type="text" id="loginUser" placeholder="👤 Username">
+<input type="password" id="loginPass" placeholder="🔒 Password">
+<button onclick="login()">Login</button>
+<p>Don't have an account? <span onclick="showRegister()">Sign Up</span></p>
+</div>
+
+</div>
+</div>
+
+<!-- AGE CALCULATOR -->
+<div class="age-card hidden" id="agePage">
+
+<div class="top">
+<div class="icon">🎂</div>
+<h2>Age Calculator</h2>
+<p>اپنی صحیح عمر معلوم کریں • کی بورڈ سے ٹائپ کریں</p>
+</div>
+
+<div class="section">
+<div class="section-title">🎈 <span>تاریخ پیدائش</span> - Date of Birth</div>
+<div class="row">
+<div class="field">
+<input type="number" id="bDay" placeholder="05">
+<label>دن • Day</label>
+</div>
+<div class="field">
+<input type="number" id="bMonth" placeholder="08">
+<label>مہینہ • Month</label>
+</div>
+<div class="field big">
+<input type="number" id="bYear" placeholder="2000">
+<label>سال • Year</label>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">📅 <span>آج کی تاریخ</span> - Today Date</div>
+<div class="row">
+<div class="field">
+<input type="number" id="tDay">
+<label>دن • Day</label>
+</div>
+<div class="field">
+<input type="number" id="tMonth">
+<label>مہینہ • Month</label>
+</div>
+<div class="field big">
+<input type="number" id="tYear">
+<label>سال • Year</label>
+</div>
+</div>
+</div>
+
+<button class="btn" onclick="calcAge()">Calculate Age ✨</button>
+
+<div class="result" id="result">
+<div class="boxes">
+<div><b id="y">0</b><span>سال • Years</span></div>
+<div><b id="m">0</b><span>مہینے • Months</span></div>
+<div><b id="d">0</b><span>دن • Days</span></div>
+</div>
+<div class="detail" id="detail"></div>
+</div>
+
+<div class="footer">Made with ❤️ • My Shop App</div>
+<button class="logout" onclick="logout()">Logout ↩</button>
+
+</div>
+
+<script>
+
+// REGISTER / LOGIN
+function showLogin(){
+document.getElementById('registerForm').classList.add('hidden');
+document.getElementById('loginForm').classList.remove('hidden');
+document.getElementById('welcomeTitle').innerText="Hello, Welcome!";
+document.getElementById('welcomeText').innerText="Login to use Age Calculator.";
+document.getElementById('leftBtn').innerText="Register";
+document.getElementById('leftBtn').onclick=showRegister;
+}
+
+function showRegister(){
+document.getElementById('loginForm').classList.add('hidden');
+document.getElementById('registerForm').classList.remove('hidden');
+document.getElementById('welcomeTitle').innerText="WELCOME!";
+document.getElementById('welcomeText').innerText="Create your account to continue.";
+document.getElementById('leftBtn').innerText="Sign In";
+document.getElementById('leftBtn').onclick=showLogin;
+}
+
+function register(){
+let user=document.getElementById('regUser').value.trim();
+let email=document.getElementById('regEmail').value.trim();
+let pass=document.getElementById('regPass').value;
+
+if(!user || !email || !pass){
+alert("Please fill all fields!");
+return;
+}
+
+localStorage.setItem('appUser',user);
+localStorage.setItem('appEmail',email);
+localStorage.setItem('appPass',pass);
+
+alert("Register Ho Gaya ✓");
+showLogin();
+}
+
+function login(){
+let user=document.getElementById('loginUser').value.trim();
+let pass=document.getElementById('loginPass').value;
+
+if(user===localStorage.getItem('appUser') &&
+pass===localStorage.getItem('appPass') &&
+user!==""){
+document.getElementById('loginPage').classList.add('hidden');
+document.getElementById('agePage').classList.remove('hidden');
+}else{
+alert("Wrong Username or Password!");
+}
+}
+
+function logout(){
+document.getElementById('agePage').classList.add('hidden');
+document.getElementById('loginPage').classList.remove('hidden');
+showLogin();
+}
+
+// TODAY DATE
+function setToday(){
+let now=new Date();
+document.getElementById('tDay').value=now.getDate();
+document.getElementById('tMonth').value=now.getMonth()+1;
+document.getElementById('tYear').value=now.getFullYear();
+}
+setToday();
+
+// AGE CALCULATOR
+function calcAge(){
+
+let bd=Number(document.getElementById('bDay').value);
+let bm=Number(document.getElementById('bMonth').value);
+let by=Number(document.getElementById('bYear').value);
+
+let td=Number(document.getElementById('tDay').value);
+let tm=Number(document.getElementById('tMonth').value);
+let ty=Number(document.getElementById('tYear').value);
+
+if(!bd||!bm||!by||!td||!tm||!ty){
+alert("تمام تاریخیں درج کریں!");
+return;
+}
+
+let dob=new Date(by,bm-1,bd);
+let today=new Date(ty,tm-1,td);
+
+if(dob.getFullYear()!==by || dob.getMonth()!==bm-1 ||
+dob.getDate()!==bd || today.getFullYear()!==ty ||
+today.getMonth()!==tm-1 || today.getDate()!==td){
+alert("درست تاریخ درج کریں!");
+return;
+}
+
+if(today<dob){
+alert("آج کی تاریخ، تاریخ پیدائش سے پہلے نہیں ہو سکتی!");
+return;
+}
+
+let years=ty-by;
+let months=tm-bm;
+let days=td-bd;
+
+if(days<0){
+months--;
+let previousMonth=new Date(ty,tm-1,0);
+days+=previousMonth.getDate();
+}
+
+if(months<0){
+years--;
+months+=12;
+}
+
+let totalDays=Math.floor((today-dob)/86400000);
+
+document.getElementById('y').innerText=years;
+document.getElementById('m').innerText=months;
+document.getElementById('d').innerText=days;
+
+document.getElementById('detail').innerHTML=
+`آپ کی عمر <b>${years} سال ${months} مہینے ${days} دن</b> ہے۔<br>
+کل دن: <b>${totalDays}</b> • کل گھنٹے: <b>${totalDays*24}</b>`;
+
+document.getElementById('result').style.display="block";
+}
+
 </script>
 </body>
 </html>
